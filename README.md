@@ -17,24 +17,9 @@ Examples:
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A[Flutter app] -->|HTTPS| B[API Gateway] --> C[Lambda<br/>FastAPI]
-
-    subgraph Storage
-        G[(RDS PostgreSQL)]
-        D[(S3)]
-    end
-
-    subgraph Processing
-        E[Textract OCR]
-        F[Bedrock<br/>Claude 3 Haiku]
-    end
-
-    C --> Storage
-    C --> Processing
-    C -.->|logging| H[CloudWatch]
-```
+<p align="center">
+  <img src="docs/arch-diag.png" width="800" alt="Architecture Diagram">
+</p>
 
 1. The user photographs an ingredient label (or picks one from the gallery).
 2. To have enhanced readability in pictures regardless of lighting conditions and camera angles, the backend applies image preprocessing, then stores it in S3.
